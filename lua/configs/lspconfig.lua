@@ -34,7 +34,10 @@ end
 -- Uncomment and modify as needed
 
 vim.lsp.config('clangd', {
-    on_attach = function(client, bufnr)
+    cmd = {
+        "clangd",
+        "--header-insertion=never", -- single-file CP: never auto-insert #includes
+    },    on_attach = function(client, bufnr)
         client.server_capabilities.documentFormattingProvider = false
         client.server_capabilities.documentRangeFormattingProvider = false
         on_attach(client, bufnr)
