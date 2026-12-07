@@ -71,7 +71,8 @@ return {
                 { "<leader>q", group = "Quit", icon = "󰗼" },
                 { "<leader>s", group = "Split", icon = "󰤼" },
                 { "<leader>t", group = "Tools / Trouble", icon = "󰒓" },
-                { "<leader>w", group = "Save / Keys", icon = "󰆓" },
+                { "<leader>u", group = "UI / Undo", icon = "󰕮" },
+                { "<leader>w", group = "Save", icon = "󰆓" },
                 { "<leader>x", group = "Todo / Quickfix", icon = "󰷈" },
             },
         },
@@ -122,7 +123,13 @@ return {
     -- Telescope picker for vim.ui.select (code actions, etc.)
     {
         "nvim-telescope/telescope-ui-select.nvim",
-        event = "VeryLazy",
+        init = function()
+            ---@diagnostic disable-next-line: duplicate-set-field
+            vim.ui.select = function(...)
+                require("lazy").load({ plugins = { "telescope.nvim", "telescope-ui-select.nvim" } })
+                return vim.ui.select(...)
+            end
+        end,
         config = function()
             local ok, telescope = pcall(require, "telescope")
             if ok then
@@ -251,7 +258,7 @@ return {
 
     {
         "williamboman/mason-lspconfig.nvim",
-        event = "VeryLazy",
+        event = { "BufReadPost", "BufNewFile" },
         dependencies = { "nvim-lspconfig", "mason-org/mason.nvim" },
         config = function()
             require("configs.mason-lspconfig")
@@ -267,28 +274,10 @@ return {
     },
 
     {
-        "rshkarin/mason-nvim-lint",
-        event = "VeryLazy",
-        dependencies = { "nvim-lint", "mason-org/mason.nvim" },
-        config = function()
-            require("configs.mason-lint")
-        end,
-    },
-
-    {
         "stevearc/conform.nvim",
         event = "BufWritePre",
         config = function()
             require("configs.conform")
-        end,
-    },
-
-    {
-        "zapling/mason-conform.nvim",
-        event = "VeryLazy",
-        dependencies = { "conform.nvim", "mason-org/mason.nvim" },
-        config = function()
-            require("configs.mason-conform")
         end,
     },
 
@@ -311,6 +300,7 @@ return {
         config = function()
             require("noice").setup({
                 lsp = {
+                    progress = { enabled = false }, -- fidget.nvim handles LSP progress
                     override = {
                         ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
                         ["vim.lsp.util.stylize_markdown"] = true,
@@ -364,7 +354,7 @@ return {
                         reset_border()
                         return
                     end
-                    local cmd = line:sub(2):match('^(%S+)') -- first word after ':'
+                    local cmd = line:match('^:%s*[\'<>%d,%$%%]*%s*(%a+)') -- command name after optional range
                     if not cmd or cmd == '' then
                         reset_border()
                         return
@@ -411,7 +401,6 @@ return {
     {
         "nvim-telescope/telescope.nvim",
         cmd = "Telescope",
-        event = "VeryLazy",
         config = function()
             require("configs.telescope")
         end,
@@ -524,7 +513,7 @@ return {
     -- Trouble diagnostics UI
     {
         "folke/trouble.nvim",
-        cmd = { "Trouble", "TroubleToggle" },
+        cmd = { "Trouble" },
         dependencies = { "nvim-tree/nvim-web-devicons" },
         opts = {},
     },
@@ -627,7 +616,20 @@ return {
         dependencies = {
             "MeanderingProgrammer/render-markdown.nvim",
         },
-        cmd = { "Pi", "PiNewTab", "PiSessions", "PiTree" },
+        -- pi2.nvim added these commands after the last update; list them so a
+        -- cold `:PiTasks` / `:PiTodo` / etc. loads the plugin instead of failing.
+        cmd = {
+            "Pi",
+            "PiNewTab",
+            "PiSessions",
+            "PiTree",
+            "PiTasks",
+            "PiTodo",
+            "PiCompactions",
+            "PiCopy",
+            "PiToggleChat",
+            "PiToggleLayout",
+        },
         keys = {
             {
                 "<leader>ap",
@@ -680,7 +682,6 @@ return {
         "rafamadriz/friendly-snippets",
         event = "InsertEnter",
         config = function()
-            require("luasnip.loaders.from_vscode").lazy_load()
             local ls = require("luasnip")
             local s = ls.snippet
             local t = ls.text_node

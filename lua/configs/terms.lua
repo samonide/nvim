@@ -69,10 +69,10 @@ end
 -- Keymaps (same bindings NvChad provided)
 local map = vim.keymap.set
 map("t", "<C-x>", "<C-\\><C-N>", { desc = "Terminal escape terminal mode" })
-map("n", "<leader>h", function()
+map("n", "<leader>ht", function()
     M.new({ pos = "sp" })
 end, { desc = "Terminal new horizontal term" })
-map("n", "<leader>v", function()
+map("n", "<leader>hv", function()
     M.new({ pos = "vsp" })
 end, { desc = "Terminal new vertical term" })
 map({ "n", "t" }, "<A-h>", function()

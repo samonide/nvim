@@ -31,11 +31,13 @@ autocmd({ "UIEnter", "BufReadPost", "BufNewFile" }, {
     end,
 })
 
--- Auto-start treesitter highlighting for every filetype
+-- Auto-start treesitter highlighting for normal file buffers
 autocmd("FileType", {
     pattern = "*",
-    callback = function()
-        pcall(vim.treesitter.start)
+    callback = function(args)
+        if vim.bo[args.buf].buftype == "" then
+            pcall(vim.treesitter.start, args.buf)
+        end
     end,
 })
 

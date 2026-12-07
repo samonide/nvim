@@ -113,8 +113,10 @@ function M.setup()
         callback = function()
             M.apply_extras()
             vim.schedule(function()
-                package.loaded["configs.lualine"] = nil
-                pcall(require, "configs.lualine")
+                if package.loaded["lualine"] then
+                    package.loaded["configs.lualine"] = nil
+                    pcall(require, "configs.lualine")
+                end
             end)
         end,
     })

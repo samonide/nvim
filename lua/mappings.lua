@@ -5,8 +5,6 @@
 --  All custom keymaps carry `desc` for WhichKey visibility.
 -- =====================================================================
 
-pcall(require, "configs.disable_signature") -- ensure signature popups are disabled early
-
 -- Always enable line numbers + relative numbers on startup
 -- (clipboard = unnamedplus lives in options.lua)
 vim.opt.number = true
@@ -57,7 +55,7 @@ map("n", "<C-c>", "<cmd>%y+<CR>", { desc = "Copy whole file" })
 map("n", "<leader>n", "<cmd>set nu!<CR>", { desc = "Toggle line number" })
 
 map({ "n", "x" }, "<leader>fm", function()
-    require("conform").format({ lsp_fallback = true })
+    require("conform").format({ lsp_format = "fallback" })
 end, { desc = "Format file" })
 
 -- Diagnostics loclist
@@ -134,22 +132,6 @@ map("n", "<leader>ts", function()
 end, { desc = "Toggle shell zsh<->fish (nvim term)" })
 
 -- =============================================
--- LuaSnip navigation (if using luasnip)
--- =============================================
-map({ "i", "s" }, "<C-n>", function()
-    local ls = require("luasnip")
-    if ls.expand_or_jumpable() then
-        ls.expand_or_jump()
-    end
-end, { desc = "LuaSnip expand or jump forward" })
-map({ "i", "s" }, "<C-p>", function()
-    local ls = require("luasnip")
-    if ls.jumpable(-1) then
-        ls.jump(-1)
-    end
-end, { desc = "LuaSnip jump backward" })
-
--- =============================================
 -- Window Navigation
 -- =============================================
 map("n", "<C-h>", "<C-w>h", { desc = "Focus left split" })
@@ -207,12 +189,13 @@ map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 map("t", "<Esc><Esc>", "<C-\\><C-N>", { desc = "Exit terminal mode" })
 
 -- Diagnostic navigation
-map("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
-map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Previous diagnostic" })
+map("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next diagnostic" })
 map("n", "<leader>de", vim.diagnostic.open_float, { desc = "Show diagnostic" })
 
--- Undo tree (builtin, opt-in package)
-map("n", "<leader>u", "<cmd>packadd nvim.undotree | Undotree<cr>", { desc = "Undo tree" })
+-- Undo tree (builtin, opt-in package) & restart
+map("n", "<leader>uu", "<cmd>packadd nvim.undotree | Undotree<cr>", { desc = "Undo tree" })
+map("n", "<leader>ur", "<cmd>restart<cr>", { desc = "Restart nvim" })
 
 -- Lazygit in a floating terminal (binary required in $PATH)
 map("n", "<leader>gg", function()
@@ -318,13 +301,11 @@ map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "Docu
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 map("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
-map("n", "gr", vim.lsp.buf.references, { desc = "Show references" })
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
 map("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
 map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code actions" })
-map("n", "<leader>lf", vim.lsp.buf.format, { desc = "Format document" })
-map("n", "<leader>ls", "<cmd>LspInfo<cr>", { desc = "LSP info" })
-map("n", "<leader>lr", "<cmd>LspRestart<cr>", { desc = "Restart LSP" })
+map("n", "<leader>ls", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP info" })
+map("n", "<leader>lr", "<cmd>lsp restart<cr>", { desc = "Restart LSP" })
 
 -- =============================================
 -- Quick commands

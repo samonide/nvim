@@ -6,7 +6,7 @@
 local cmp = require("cmp")
 
 cmp.setup({
-    completion = { completeopt = "menu,menuone" },
+    completion = { completeopt = "menu,menuone,noselect" },
 
     snippet = {
         expand = function(args)
