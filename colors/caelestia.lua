@@ -42,11 +42,10 @@ local function apply(p, mode)
     if not p then return end
 
     -- Clear first, else groups set below leak in from the previous colorscheme.
-    -- background before colors_name: nvim re-sources the colorscheme on change.
     vim.cmd("highlight clear")
     if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
-    vim.o.background = mode or "dark"
     vim.g.colors_name = "caelestia"
+    vim.o.background = mode or "dark"
 
     local transparent = vim.g.caelestia_transparent ~= false
     local bg = transparent and "NONE" or p.surface
@@ -179,17 +178,15 @@ local function apply(p, mode)
 
     -- Common plugin groups (transparent-friendly)
     for _, g in ipairs({
-        "NeoTreeNormal", "NeoTreeNormalNC", "NeoTreeEndOfBuffer",
         "TelescopeNormal", "TelescopePromptNormal", "TelescopeResultsNormal",
         "TelescopePreviewNormal",
         "LazyNormal", "MasonNormal",
         "WhichKeyFloat", "WhichKeyNormal",
-        "SnacksDashboardNormal", "SnacksPickerNormal",
     }) do hl(g, { bg = container_bg }) end
 
     for _, g in ipairs({
         "TelescopeBorder", "TelescopePromptBorder", "TelescopeResultsBorder",
-        "TelescopePreviewBorder", "NeoTreeFloatBorder", "SnacksPickerBorder",
+        "TelescopePreviewBorder",
     }) do hl(g, { fg = p.outline, bg = "NONE" }) end
 
     hl("TelescopeSelection",    { bg = p.surfaceContainerHigh, bold = true })
@@ -198,40 +195,10 @@ local function apply(p, mode)
 
     -- Directory is used by neo-tree, oil, fzf-lua and the completion menus
     hl("Directory",             { fg = p.term4 })
-    hl("NeoTreeDirectoryName",  { fg = p.term4 })
-    hl("NeoTreeDirectoryIcon",  { fg = p.term4 })
-    hl("NeoTreeFileName",       { fg = p.onSurface })
-    hl("NeoTreeFileNameOpened", { fg = p.primary, bold = true })
-    hl("NeoTreeRootName",       { fg = p.primary, bold = true, italic = true })
-    hl("NeoTreeSymbolicLinkTarget", { fg = p.term6 })
-    hl("NeoTreeDotfile",        { fg = p.outline })
-    hl("NeoTreeHiddenByName",   { fg = p.outline })
-    hl("NeoTreeIndentMarker",   { fg = p.outlineVariant })
-    hl("NeoTreeExpander",       { fg = p.outline })
-    hl("NeoTreeModified",       { fg = p.term3 })
-    hl("NeoTreeGitModified",    { fg = p.term3 })
-    hl("NeoTreeGitAdded",       { fg = p.term2 })
-    hl("NeoTreeGitDeleted",     { fg = p.term1 })
-    hl("NeoTreeGitUntracked",   { fg = p.term2, italic = true })
-    hl("NeoTreeGitIgnored",     { fg = p.outline })
-    hl("NeoTreeGitConflict",    { fg = p.error, bold = true })
-    hl("NeoTreeGitStaged",      { fg = p.term2 })
-    hl("NeoTreeGitUnstaged",    { fg = p.term1 })
     hl("GitSignsAdd",           { fg = p.term2 })
     hl("GitSignsChange",        { fg = p.term3 })
     hl("GitSignsDelete",        { fg = p.term1 })
 
-    -- mini.icons sets these with default = true on ColorScheme, which usually
-    -- fires before it lazy loads, so set them here instead
-    hl("MiniIconsAzure",  { fg = p.term4 })
-    hl("MiniIconsBlue",   { fg = p.term4 })
-    hl("MiniIconsCyan",   { fg = p.term6 })
-    hl("MiniIconsGreen",  { fg = p.term2 })
-    hl("MiniIconsGrey",   { fg = p.onSurfaceVariant })
-    hl("MiniIconsOrange", { fg = p.term1 })
-    hl("MiniIconsPurple", { fg = p.term5 })
-    hl("MiniIconsRed",    { fg = p.error })
-    hl("MiniIconsYellow", { fg = p.term3 })
 end
 
 -- Watch the directory, not the file: caelestia writes scheme.json by atomic
@@ -275,6 +242,7 @@ local function watch()
     -- Guard lives outside the chunk: nvim re-sources this file on every
     -- :colorscheme caelestia, leaking a handle each time otherwise
     if vim.g.caelestia_watching then return end
+    vim.fn.mkdir(scheme_dir, "p")
     local handle = uv.new_fs_event()
     if not handle then return end
     local ok = handle:start(scheme_dir, {}, vim.schedule_wrap(function(err, filename)

@@ -29,10 +29,10 @@ The ones I use constantly:
 
 | Key | Does |
 |-----|------|
-| `cp` + Tab | full CP template (in a cpp file) |
+| new `.cpp` file | full CP template auto-inserted |
 | `<leader>cr` | compile + run |
 | `<leader>ci` | run with `input.txt` |
-| `<leader>ctt` | run all tests in `tests/` |
+| `<leader>cT` | run all tests in `tests/` |
 | `<leader>ff` / `fg` / `fw` | find files / grep / live grep |
 | `<leader>e` / `<C-n>` | file tree |
 | `<leader>ap` | pi agent sidebar |
@@ -65,27 +65,27 @@ colors/
 
 LSP servers live in one list (`lua/configs/servers.lua`) shared by
 lspconfig and mason — add a name there and it's installed + configured.
-Formatters go in `configs/conform.lua`, linters in `configs/lint.lua`.
+Formatters go in `configs/conform.lua`; install them manually, e.g. `:MasonInstall stylua clang-format` (no auto-install bridges).
 
 ## Plugins
 
-51 total, pinned in `lazy-lock.json`.
+44 total, pinned in `lazy-lock.json`.
 
 - **core**: lazy.nvim, plenary, which-key, telescope (+fzf-native, +ui-select), nvim-tree, devicons
-- **code**: nvim-treesitter (+context), nvim-lspconfig, mason (+lspconfig/conform/lint bridges), nvim-cmp (+lsp/buffer/lua/path/snippets sources), LuaSnip, autopairs, conform, nvim-lint, fidget (LSP progress)
-- **look**: caelestia colorscheme, lualine, dropbar breadcrumbs, aerial outline, indent-blankline, smear-cursor, mini.starter, noice, trouble, todo-comments, showkeys, render-markdown
+- **code**: nvim-treesitter (+context), nvim-lspconfig, mason (+lspconfig bridge), nvim-cmp (+lsp/buffer/path/snippets sources), LuaSnip, autopairs, conform, fidget (LSP progress)
+- **look**: caelestia colorscheme, lualine, aerial outline, indent-blankline, mini.starter, noice, trouble, todo-comments, showkeys, render-markdown
 - **move**: harpoon, flash, surround, mini.bufremove
 - **git**: gitsigns (+inline blame), diffview, lazygit (in floaterm, `<leader>gg`)
 - **cp**: runner.nvim, timesense.nvim
-- **agents**: pi2.nvim, floaterm, cord (discord presence, `<leader>cd` toggles)
-- **builtin**: `:Undotree` (`<leader>u`, ships with Neovim, no plugin)
+- **agents**: pi2.nvim, floaterm
+- **builtin**: `:Undotree` (`<leader>uu`, ships with Neovim, no plugin)
 
 ## Trouble
 
 | Symptom | Fix |
 |---------|-----|
 | no highlighting | `:TSInstall <lang>` |
-| LSP missing | `:Mason`, install it; check `:LspInfo` |
+| LSP missing | `:Mason`, install it; check `<leader>ls` / `:checkhealth vim.lsp` |
 | broken icons | terminal font must be a Nerd Font |
 | plugin errors at start | `:Lazy sync`, restart |
 | need old messages | `<leader>N` or `:Noice errors` |

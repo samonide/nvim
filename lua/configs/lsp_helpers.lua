@@ -15,6 +15,10 @@ M.on_attach = function(_, bufnr)
     local map = vim.keymap.set
     map("n", "gD", vim.lsp.buf.declaration, opts("Go to declaration"))
     map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+    map("n", "gi", vim.lsp.buf.implementation, opts("Go to implementation"))
+    map("n", "K", vim.lsp.buf.hover, opts("Hover documentation"))
+    map("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename symbol"))
+    map("n", "<leader>ca", vim.lsp.buf.code_action, opts("Code actions"))
     map("n", "<leader>lwa", vim.lsp.buf.add_workspace_folder, opts("Add workspace folder"))
     map("n", "<leader>lwr", vim.lsp.buf.remove_workspace_folder, opts("Remove workspace folder"))
     map("n", "<leader>lwl", function()
@@ -32,29 +36,13 @@ end
 
 M.capabilities = vim.lsp.protocol.make_client_capabilities()
 
-M.capabilities.textDocument.completion.completionItem = {
-    documentationFormat = { "markdown", "plaintext" },
-    snippetSupport = true,
-    preselectSupport = true,
-    insertReplaceSupport = true,
-    labelDetailsSupport = true,
-    deprecatedSupport = true,
-    commitCharactersSupport = true,
-    tagSupport = { valueSet = { 1 } },
-    resolveSupport = {
-        properties = {
-            "documentation",
-            "detail",
-            "additionalTextEdits",
-        },
-    },
-}
-
--- Merge cmp capabilities when cmp is available
+-- cmp capabilities as base when available (covers snippet/preselect/etc.)
 local ok, cmp_lsp = pcall(require, "cmp_nvim_lsp")
 if ok then
-    M.capabilities = vim.tbl_deep_extend("force", M.capabilities, cmp_lsp.default_capabilities())
+    M.capabilities = cmp_lsp.default_capabilities()
 end
+
+M.capabilities.textDocument.completion.completionItem.documentationFormat = { "markdown", "plaintext" }
 
 M.diagnostic_config = function()
     local x = vim.diagnostic.severity

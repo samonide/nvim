@@ -2,7 +2,7 @@
 -- Updated for vim.lsp.config API (Nvim 0.11+)
 
 -- List of servers to ignore during install
-local ignore_install = {} -- Add server names you want to skip auto-installing
+local ignore_install = { "clangd" }
 
 -- Get servers list from shared module
 local servers = require("configs.servers")

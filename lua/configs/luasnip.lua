@@ -21,6 +21,34 @@ require("luasnip.loaders.from_snipmate").lazy_load({ paths = vim.g.snipmate_snip
 require("luasnip.loaders.from_lua").load()
 require("luasnip.loaders.from_lua").lazy_load({ paths = vim.g.lua_snippets_path or "" })
 
+-- C++ boilerplate (trigger: cb) + extended CP snippets
+local ls = require("luasnip")
+ls.add_snippets("cpp", {
+    ls.snippet("cb", {
+        ls.text_node({
+            "#include <iostream>",
+            "#include <vector>",
+            "#include <string>",
+            "#include <algorithm>",
+            "",
+            "using namespace std;",
+            "",
+            "int main() {",
+            "    ",
+        }),
+        ls.insert_node(1, "// Your code here"),
+        ls.text_node({
+            "",
+            "    return 0;",
+            "}",
+        }),
+    }),
+})
+local ok_cp, err_cp = pcall(require, "configs.cp_snippets")
+if not ok_cp then
+    vim.notify("configs.cp_snippets failed: " .. tostring(err_cp), vim.log.levels.ERROR)
+end
+
 -- fix luasnip #258: unlink snippet session on leaving insert mode
 vim.api.nvim_create_autocmd("InsertLeave", {
     group = vim.api.nvim_create_augroup("LuaSnipUnlink", { clear = true }),

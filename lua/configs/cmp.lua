@@ -24,7 +24,7 @@ cmp.setup({
 
         ["<CR>"] = cmp.mapping.confirm({
             behavior = cmp.ConfirmBehavior.Insert,
-            select = true,
+            select = false,
         }),
 
         ["<Tab>"] = cmp.mapping(function(fallback)
@@ -52,7 +52,6 @@ cmp.setup({
         { name = "nvim_lsp" },
         { name = "luasnip" },
         { name = "buffer" },
-        { name = "nvim_lua" },
         { name = "async_path" },
     },
 })

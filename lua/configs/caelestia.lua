@@ -109,6 +109,7 @@ function M.setup()
         end,
     })
     vim.api.nvim_create_autocmd("ColorScheme", {
+        pattern = "caelestia",
         group = group,
         callback = function()
             M.apply_extras()

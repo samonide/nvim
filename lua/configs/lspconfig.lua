@@ -5,96 +5,30 @@
 --  Adjust server list & per-server settings here.
 -- =====================================================================
 
-local on_attach = require("configs.lsp_helpers").on_attach
 local on_init = require("configs.lsp_helpers").on_init
 local capabilities = require("configs.lsp_helpers").capabilities
 
--- list of all servers configured.
--- Master list of desired servers (Mason installer consumes this via mason-lspconfig)
-local servers = require("configs.servers")
-
--- list of servers configured with default config.
--- Servers using default setup (loop below)
-local default_servers = {
-    -- "ols",
-    -- "pyright",
-}
-
--- Configure servers with default config using vim.lsp.config
-for _, lsp in ipairs(default_servers) do
-    vim.lsp.config(lsp, {
-        on_attach = on_attach,
-        on_init = on_init,
-        capabilities = capabilities,
-    })
-    vim.lsp.enable(lsp)
-end
-
--- Example server configurations using vim.lsp.config (commented for reference)
--- Uncomment and modify as needed
-
-vim.lsp.config('clangd', {
+vim.lsp.config("clangd", {
     cmd = {
         "clangd",
         "--header-insertion=never", -- single-file CP: never auto-insert #includes
-    },    on_attach = function(client, bufnr)
+    },
+    on_attach = function(client, _)
         client.server_capabilities.documentFormattingProvider = false
         client.server_capabilities.documentRangeFormattingProvider = false
-        on_attach(client, bufnr)
     end,
     on_init = on_init,
     capabilities = capabilities,
 })
-vim.lsp.enable('clangd')
+vim.lsp.enable("clangd")
 
--- vim.lsp.config('gopls', {
---     on_attach = function(client, bufnr)
---         client.server_capabilities.documentFormattingProvider = false
---         client.server_capabilities.documentRangeFormattingProvider = false
---         on_attach(client, bufnr)
---     end,
---     on_init = on_init,
---     capabilities = capabilities,
---     cmd = { "gopls" },
---     filetypes = { "go", "gomod", "gotmpl", "gowork" },
---     root_dir = function(fname)
---         local util = require('lspconfig.util')
---         return util.root_pattern("go.work", "go.mod", ".git")(fname)
---     end,
---     settings = {
---         gopls = {
---             analyses = {
---                 unusedparams = true,
---             },
---             completeUnimported = true,
---             usePlaceholders = true,
---             staticcheck = true,
---         },
---     },
--- })
--- vim.lsp.enable('gopls')
-
--- vim.lsp.config('hls', {
---     on_attach = function(client, bufnr)
---         client.server_capabilities.documentFormattingProvider = false
---         client.server_capabilities.documentRangeFormattingProvider = false
---         on_attach(client, bufnr)
---     end,
---     on_init = on_init,
---     capabilities = capabilities,
--- })
--- vim.lsp.enable('hls')
-
--- lua_ls customized (diagnostics disabled; can re-enable if desired)
-vim.lsp.config('lua_ls', {
-    on_attach = on_attach,
+vim.lsp.config("lua_ls", {
     on_init = on_init,
     capabilities = capabilities,
     settings = {
         Lua = {
             diagnostics = {
-                enable = false, -- Disable all diagnostics from lua_ls
-                -- globals = { "vim" },
+                globals = { "vim", "love" },
             },
             workspace = {
                 library = {
@@ -109,4 +43,4 @@ vim.lsp.config('lua_ls', {
         },
     },
 })
-vim.lsp.enable('lua_ls')
+vim.lsp.enable("lua_ls")

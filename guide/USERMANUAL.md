@@ -14,12 +14,12 @@ Keybind bible: [MOTIONS.md](./MOTIONS.md). Snippets: [SNIPPETS.md](./SNIPPETS.md
 - **Files**: `<Space>ff` find, `<Space>fg` grep, `<Space>e` tree, `<Space>ha` pin to harpoon, `<Space>1-4` jump back.
 - **Code**: `gd` definition, `gr` references, `K` hover, `<Space>rn` rename, `<Space>ca` actions.
 - **Check**: `[d` / `]d` hop diagnostics, `<Space>td` opens the Trouble list.
-- **Format/lint**: conform formats on save; nvim-lint runs on write. `<Space>fm` formats now.
+- **Format**: conform formats on save. `<Space>fm` formats now.
 
 ## Competitive programming
 
-New `main.cpp` → type `cp`, Tab → full template (`cb` for the small one).
-`<Space>cr` runs it, `<Space>ci` feeds `input.txt`, `<Space>ctt` runs
+New `main.cpp` → CP template auto-inserted (`cb` for the small boilerplate).
+`<Space>cr` runs it, `<Space>ci` feeds `input.txt`, `<Space>cT` runs
 everything in `tests/`, `<Space>tc` shows complexity. Snippet catalog:
 [SNIPPETS.md](./SNIPPETS.md).
 
@@ -28,13 +28,13 @@ everything in `tests/`, `<Space>tc` shows complexity. Snippet catalog:
 - `<Space>ft` floating terminal (works from normal and terminal mode).
 - `<Space>tn` opens a second one.
 - Inside: `Esc Esc` drops to normal mode, `Esc` again closes the float.
-- `<Space>h` / `<Space>v` split terminals, `<A-h>` / `<A-v>` toggle them.
+- `<Space>ht` / `<Space>hv` split terminals, `<A-h>` / `<A-v>` toggle them.
 - `<Space>ts` flips the shell between zsh and fish.
 
 ## Agent sidebar
 
 `<Space>ap` toggles pi (`<Space>aP` in a new tab). Requires the `pi`
-CLI on `$PATH`. `<Space>cd` toggles Discord presence (on by default).
+CLI on `$PATH`.
 
 ## Messages & errors
 
@@ -79,9 +79,9 @@ Rules that keep this config sane:
 installs it, lspconfig starts it. Per-server tweaks go in
 `lua/configs/lspconfig.lua` via `vim.lsp.config`.
 
-**Formatter/linter** — `configs/conform.lua` (`formatters_by_ft`),
-`configs/lint.lua` (`linters_by_ft`). Names must match Mason packages
-for auto-install.
+**Formatter** — `configs/conform.lua` (`formatters_by_ft`). Install
+formatters manually, e.g. `:MasonInstall stylua clang-format`
+(no auto-install bridges).
 
 **Keymap** — `lua/mappings.lua`, with `desc`, checking rule 2 above.
 Buffer-local LSP keys belong in `configs/lsp_helpers.lua` `on_attach`,
@@ -96,7 +96,7 @@ config in `lua/configs/<name>.lua`. Then `:Lazy sync`.
 | Symptom | Fix |
 |---------|-----|
 | blank highlighting | `:TSInstall <lang>` |
-| LSP silent | `:LspInfo`, then `:Mason` to install the server |
+| LSP silent | `<Space>ls` / `:checkhealth vim.lsp`, then `:Mason` to install the server |
 | formatter skipped | `:lua print(vim.bo.filetype)`, check `formatters_by_ft` |
 | tofu boxes | terminal font must be a Nerd Font |
 | startup error flash | `<Space>N`, read it at leisure |

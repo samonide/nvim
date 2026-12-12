@@ -11,6 +11,9 @@
 
 vim.g.mapleader = " " -- Space as <leader>
 
+-- Options first so plugins see user settings
+require("options")
+
 -- bootstrap lazy and all plugins
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
@@ -26,18 +29,24 @@ local lazy_config = require("configs.lazy")
 
 require("lazy").setup({ import = "plugins" }, lazy_config)
 
--- Options first so plugins see user settings
-require("options")
-
 require("configs.autocmds")
 
+local function load_loud(mod)
+    local ok, ret = pcall(require, mod)
+    if not ok then
+        vim.notify("Failed to load " .. mod .. ": " .. tostring(ret), vim.log.levels.ERROR)
+        return nil
+    end
+    return ret
+end
+
 -- Caelestia extras (lualine palette source + extra hl groups)
-local ok_cael, cael = pcall(require, "configs.caelestia")
-if ok_cael then
+local cael = load_loud("configs.caelestia")
+if cael then
     cael.setup()
 end
 
 -- Keymaps + helpers load synchronously: pure definitions, no reason to defer
 require("mappings")
-pcall(require, "configs.cp_template") -- competitive programming file template
-pcall(require, "configs.terms") -- split terminal toggles
+load_loud("configs.cp_template") -- competitive programming file template
+load_loud("configs.terms") -- split terminal toggles

@@ -103,7 +103,6 @@ return {
         event = "InsertEnter",
         dependencies = {
             "saadparwaiz1/cmp_luasnip",
-            "hrsh7th/cmp-nvim-lua",
             "hrsh7th/cmp-nvim-lsp",
             "hrsh7th/cmp-buffer",
             "https://codeberg.org/FelipeLema/cmp-async-path.git",
@@ -157,12 +156,7 @@ return {
     },
 
     -- Buffer delete that keeps window layout (see <leader>bd)
-    {
-        "nvim-mini/mini.bufremove",
-        keys = {
-            { "<leader>bd", mode = "n" },
-        },
-    },
+    { "nvim-mini/mini.bufremove" },
 
     {
         "windwp/nvim-autopairs",
@@ -187,26 +181,6 @@ return {
         dependencies = { "nvim-tree/nvim-web-devicons" },
         config = function()
             require("configs.lualine")
-        end,
-    },
-
-    -- Smooth cursor without smear (README recipe)
-    {
-        "sphamba/smear-cursor.nvim",
-        event = "VeryLazy",
-        opts = {
-            stiffness = 0.5,
-            trailing_stiffness = 0.5,
-            matrix_pixel_threshold = 0.5,
-        },
-    },
-
-    -- Breadcrumb winbar (file path + code symbols)
-    {
-        "Bekaboo/dropbar.nvim",
-        event = { "BufReadPost", "BufNewFile" },
-        config = function()
-            require("dropbar").setup()
         end,
     },
 
@@ -262,14 +236,6 @@ return {
         dependencies = { "nvim-lspconfig", "mason-org/mason.nvim" },
         config = function()
             require("configs.mason-lspconfig")
-        end,
-    },
-
-    {
-        "mfussenegger/nvim-lint",
-        event = { "BufReadPost", "BufNewFile" },
-        config = function()
-            require("configs.lint")
         end,
     },
 
@@ -331,50 +297,6 @@ return {
                 },
             })
 
-            -- Dynamic border coloring for valid/invalid Ex commands
-            local hl = vim.api.nvim_get_hl(0, { name = 'NoiceCmdlinePopupBorder', link = false }) or {}
-            local default_border = { fg = hl.fg, bg = hl.bg }
-
-            local function set_border(color_fg)
-                vim.api.nvim_set_hl(0, 'NoiceCmdlinePopupBorder', { fg = color_fg, bg = default_border.bg })
-            end
-
-            local function reset_border()
-                vim.api.nvim_set_hl(0, 'NoiceCmdlinePopupBorder', default_border)
-            end
-
-            vim.api.nvim_create_autocmd({ 'CmdlineLeave', 'CmdlineEnter' }, {
-                callback = reset_border,
-            })
-
-            vim.api.nvim_create_autocmd('CmdlineChanged', {
-                callback = function()
-                    local line = vim.fn.getcmdline()
-                    if not line:match('^:') then
-                        reset_border()
-                        return
-                    end
-                    local cmd = line:match('^:%s*[\'<>%d,%$%%]*%s*(%a+)') -- command name after optional range
-                    if not cmd or cmd == '' then
-                        reset_border()
-                        return
-                    end
-                    local exists = vim.fn.exists(':' .. cmd) == 2
-                    if exists then
-                        set_border('#37d99e') -- green
-                    else
-                        set_border('#e86671') -- red
-                    end
-                end,
-            })
-
-            -- Reapply default on colorscheme change to retain dynamic logic
-            vim.api.nvim_create_autocmd('ColorScheme', { callback = function()
-                local hl2 = vim.api.nvim_get_hl(0, { name = 'NoiceCmdlinePopupBorder', link = false }) or {}
-                default_border.fg = hl2.fg or default_border.fg
-                default_border.bg = hl2.bg or default_border.bg
-                reset_border()
-            end })
         end,
     },
 
@@ -383,14 +305,6 @@ return {
         "ThePrimeagen/harpoon",
         branch = "harpoon2",
         dependencies = { "nvim-lua/plenary.nvim" },
-        keys = {
-            { "<leader>ha", mode = "n" },
-            { "<leader>hh", mode = "n" },
-            { "<leader>1", mode = "n" },
-            { "<leader>2", mode = "n" },
-            { "<leader>3", mode = "n" },
-            { "<leader>4", mode = "n" },
-        },
         config = function()
             local harpoon = require("harpoon")
             harpoon:setup()
@@ -467,7 +381,7 @@ return {
             { "<leader>ce", "<cmd>RunLast<cr>", desc = "Run last build" },
             { "<leader>ci", "<cmd>RunWithInput<cr>", desc = "Run with input.txt" },
             { "<leader>ct", "<cmd>RunFloat<cr>", desc = "Run in floating terminal" },
-            { "<leader>ctt", "<cmd>RunTests<cr>", desc = "Run all tests" },
+            { "<leader>cT", "<cmd>RunTests<cr>", desc = "Run all tests" },
             { "<leader>co", "<cmd>RunProfile<cr>", desc = "Cycle optimization profile" },
             { "<leader>cw", "<cmd>RunWatch<cr>", desc = "Toggle watch mode" },
             { "<leader>cx", "<cmd>RunHistory<cr>", desc = "Show run history" },
@@ -518,31 +432,6 @@ return {
         opts = {},
     },
 
-    -- Discord Rich Presence (starts automatically, on by default)
-    {
-        "vyfor/cord.nvim",
-        build = ":Cord update",
-        event = "VeryLazy",
-        config = function()
-            require("cord").setup({
-                enabled = true,
-                editor = {
-                    client = "neovim",
-                    tooltip = "The Superior Text Editor",
-                },
-                display = {
-                    theme = "default",
-                    flavor = "dark",
-                },
-                idle = {
-                    enabled = true,
-                    timeout = 300000, -- 5 minutes
-                    show_status = true,
-                },
-            })
-        end,
-    },
-
     -- Surround operations (add/change/delete surrounding pairs)
     {
         "kylechui/nvim-surround",
@@ -562,12 +451,7 @@ return {
     -- Highlight and navigate TODO comments
     {
         "folke/todo-comments.nvim",
-        keys = {
-            { "]t", mode = "n" },
-            { "[t", mode = "n" },
-            { "<leader>xt", mode = "n" },
-            { "<leader>xf", mode = "n" },
-        },
+        cmd = { "TodoTelescope" },
         dependencies = { "nvim-lua/plenary.nvim" },
         opts = {
             signs = true,
@@ -596,7 +480,7 @@ return {
         },
         keys = {
             { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-            { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
+            { "S", mode = { "n", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
             { "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
             { "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
             { "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
@@ -681,37 +565,5 @@ return {
     {
         "rafamadriz/friendly-snippets",
         event = "InsertEnter",
-        config = function()
-            local ls = require("luasnip")
-            local s = ls.snippet
-            local t = ls.text_node
-            local i = ls.insert_node
-            
-            -- Simple C++ boilerplate (trigger: cb)
-            ls.add_snippets("cpp", {
-                s("cb", {
-                    t({
-                        "#include <iostream>",
-                        "#include <vector>",
-                        "#include <string>",
-                        "#include <algorithm>",
-                        "",
-                        "using namespace std;",
-                        "",
-                        "int main() {",
-                        "    ",
-                    }),
-                    i(1, "// Your code here"),
-                    t({
-                        "",
-                        "    return 0;",
-                        "}",
-                    }),
-                }),
-            })
-            
-            -- Load extended CP snippets (dsu, bit, modops, etc.)
-            pcall(require, "configs.cp_snippets")
-        end,
     },
 }

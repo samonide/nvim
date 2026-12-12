@@ -152,7 +152,9 @@ map("n", "d", '"_d', { desc = "Delete (void register)" })
 map("n", "dd", '"_dd', { desc = "Delete line (void register)" })
 map("n", "D", '"_D', { desc = "Delete to EOL (void register)" })
 map("n", "x", '"_x', { desc = "Delete char (void register)" })
+map({ "n", "v" }, "X", '"_X', { desc = "Delete char before cursor (void register)" })
 map("v", "d", '"_d', { desc = "Delete selection (void register)" })
+map("v", "D", '"_D', { desc = "Delete to EOL (void register)" })
 map("v", "x", '"_x', { desc = "Delete selection (void register)" })
 
 -- Quick save
@@ -224,14 +226,6 @@ map("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Git diff view" })
 map("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "Git file history" })
 map("n", "<leader>gH", "<cmd>DiffviewFileHistory<cr>", { desc = "Git branch history" })
 
--- Discord Rich Presence toggle (starts ON, matches cord setup)
-vim.g.cord_enabled = true
-map("n", "<leader>cd", function()
-    vim.g.cord_enabled = not vim.g.cord_enabled
-    vim.cmd("Cord " .. (vim.g.cord_enabled and "enable" or "disable"))
-    vim.notify("Discord RPC " .. (vim.g.cord_enabled and "ON" or "OFF"), vim.log.levels.INFO)
-end, { desc = "Toggle Discord Rich Presence" })
-
 -- =============================================
 -- Timesense (complexity analysis & stats)
 -- =============================================
@@ -298,12 +292,7 @@ map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "Docu
 -- =============================================
 -- LSP Keybindings
 -- =============================================
-map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
-map("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
-map("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
-map("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename symbol" })
-map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code actions" })
+-- gd/gD/gi/K/<leader>rn/<leader>ca are buffer-local in configs.lsp_helpers on_attach
 map("n", "<leader>ls", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP info" })
 map("n", "<leader>lr", "<cmd>lsp restart<cr>", { desc = "Restart LSP" })
 

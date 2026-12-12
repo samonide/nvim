@@ -22,7 +22,6 @@ autocmd({ "UIEnter", "BufReadPost", "BufNewFile" }, {
             vim.api.nvim_del_augroup_by_name("UserFilePost")
 
             vim.schedule(function()
-                vim.api.nvim_exec_autocmds("FileType", {})
                 if vim.g.editorconfig then
                     require("editorconfig").config(args.buf)
                 end
@@ -33,6 +32,7 @@ autocmd({ "UIEnter", "BufReadPost", "BufNewFile" }, {
 
 -- Auto-start treesitter highlighting for normal file buffers
 autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
     pattern = "*",
     callback = function(args)
         if vim.bo[args.buf].buftype == "" then

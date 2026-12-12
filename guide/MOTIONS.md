@@ -124,7 +124,7 @@ Use: `"+p` paste system clipboard, `"_daw` delete word without yanking.
 | `u` | Undo |
 | `<C-r>` | Redo |
 | `U` | (Deprecated) restore last changed line |
-| `<leader>u` | Undo tree (builtin visualizer) |
+| `<leader>uu` | Undo tree (builtin visualizer) |
 
 ## Buffers / Windows / Tabs
 | Key | Action |
@@ -202,8 +202,6 @@ Navigation: [User Manual](./USERMANUAL.md) · [Snippets](./SNIPPETS.md)
 | `<leader>bn` | Normal | Next buffer |
 | `<leader>bp` | Normal | Previous buffer |
 | `<leader>ba` | Normal | Close all buffers except current |
-| `<Tab>` | Normal | Next buffer (quick) |
-| `<S-Tab>` | Normal | Previous buffer (quick) |
 
 ---
 
@@ -301,7 +299,7 @@ Inside pi buffers: `<C-g>s/n/m/h/p/t/c/e` for session, new, model, history, prom
 |-----|------|--------|
 | `<F6>` | Normal | Toggle code outline (aerial) |
 
-Breadcrumbs (dropbar) and sticky context (treesitter-context) are automatic — no keys.
+Sticky context (treesitter-context) is automatic — no keys.
 
 Markdown files render in place automatically; `<leader>md` toggles it.
 
@@ -315,8 +313,8 @@ Markdown files render in place automatically; `<leader>md` toggles it.
 | `<leader>tn` | Normal | New floating terminal |
 | `<Esc><Esc>` | Terminal | Back to normal mode |
 | `<Esc>` | Normal (in float) | Close floating terminal |
-| `<leader>h` | Normal | New horizontal split terminal |
-| `<leader>v` | Normal | New vertical split terminal |
+| `<leader>ht` | Normal | New horizontal split terminal |
+| `<leader>hv` | Normal | New vertical split terminal |
 | `<A-h>` | Normal/Terminal | Toggle horizontal terminal |
 | `<A-v>` | Normal/Terminal | Toggle vertical terminal |
 | `<leader>ts` | Normal | Toggle shell (zsh ↔ fish) |
@@ -335,7 +333,6 @@ Markdown files render in place automatically; `<leader>md` toggles it.
 | `<leader>rn` | Normal | Rename symbol |
 | `<leader>ca` | Normal | Code actions |
 | `<leader>fm` | Normal/Visual | Format file (conform) |
-| `<leader>lf` | Normal | Format document (LSP) |
 | `<leader>ls` | Normal | LSP info |
 | `<leader>lr` | Normal | Restart LSP |
 | `[d` | Normal | Previous diagnostic |
@@ -364,10 +361,10 @@ Markdown files render in place automatically; `<leader>md` toggles it.
 | `<leader>ce` | Normal | Run last build |
 | `<leader>ci` | Normal | Run with input.txt |
 | `<leader>ct` | Normal | Run in floating terminal |
-| `<leader>ctt` | Normal | Run all tests |
+| `<leader>cT` | Normal | Run all tests |
 | `<leader>co` | Normal | Cycle optimization profile |
 | `<leader>cw` | Normal | Toggle watch mode |
-| `<leader>ch` | Normal | Show run history |
+| `<leader>cx` | Normal | Show run history |
 | `<leader>cc` | Normal | Clean build directory |
 | `<C-A-n>` | Normal | Run with input.txt → output.txt |
 
@@ -439,7 +436,7 @@ Markdown files render in place automatically; `<leader>md` toggles it.
 | Key | Mode | Action |
 |-----|------|--------|
 | `s` | Normal/Visual/Operator | Flash jump |
-| `S` | Normal/Visual/Operator | Flash treesitter |
+| `S` | Normal/Operator | Flash treesitter |
 | `r` | Operator | Remote flash |
 | `R` | Operator/Visual | Treesitter search |
 | `<c-s>` | Command | Toggle flash search |
@@ -457,13 +454,6 @@ Markdown files render in place automatically; `<leader>md` toggles it.
 
 ---
 
-## 🎮 Discord Rich Presence
-
-| Key | Mode | Action |
-|-----|------|--------|
-| `<leader>cd` | Normal | Toggle Discord presence |
-
----
 
 ## 📁 File Explorer (NvimTree)
 
@@ -478,15 +468,12 @@ Markdown files render in place automatically; `<leader>md` toggles it.
 
 | Key | Mode | Action |
 |-----|------|--------|
-| `<C-n>` | Insert/Select | Expand or jump forward |
-| `<C-p>` | Insert/Select | Jump backward |
+| `<Tab>` | Insert/Select | Expand or jump forward |
+| `<S-Tab>` | Insert/Select | Jump backward |
 
 ### Common C++ Snippets
-- `cp` - Full competitive programming template
 - `cb` - Simple C++ boilerplate
-- `for` / `fori` - Classic for-loop
-- `forr` - Range-based for-loop
-- `main` - Main function template
+- `fori` - Classic for-loop
 - `fastio` - Fast I/O setup
 - `defs` - Common typedefs and defines
 - `dbg` - Debug macro

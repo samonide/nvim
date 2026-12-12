@@ -18,18 +18,6 @@ local function date()
 end
 
 ls.add_snippets("cpp", {
-  -- Simple classic for-loop: for (int i = 0; i < n; ++i) { ... }
-  s("for", fmt([[for (int {} = {}; {} < {}; ++{}) {{
-        {}
-}}]], {
-    i(1, "i"),
-    c(2, { t"0", i(nil, "start") }),
-    rep(1),
-    i(3, "n"),
-    rep(1),
-    i(0),
-  })),
-
   -- Alias trigger for convenience
   s("fori", fmt([[for (int {} = {}; {} < {}; ++{}) {{
         {}
@@ -40,39 +28,6 @@ ls.add_snippets("cpp", {
     i(3, "n"),
     rep(1),
     i(0),
-  })),
-
-  -- Range-based for: for (auto &x : a) { ... }
-  s("forr", fmt([[for (auto{} {} : {}) {{
-        {}
-}}]], {
-    c(1, { t"&", t"" }),
-    i(2, "x"),
-    i(3, "a"),
-    i(0),
-  })),
-
-  s("main", fmt([[{}
-using namespace std;
-
-{};
-
-int main() {{
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int T = 1;{} // cin >> T;
-    while (T--) {{
-        {}
-    }}
-    return 0;
-}}
-]], {
-    c(1, {
-      t "#include <bits/stdc++.h>",
-      t {"#include <bits/stdc++.h>", "#pragma GCC optimize(\"O2\")"},
-    }),
-    t "// helper funcs here",
-    c(2, { t "", t " // multiple tests" }),
-    i(0, "// solve"),
   })),
 
   s("fastio", t {
@@ -156,67 +111,6 @@ for(int i=0;i<n;++i) pref[i+1]=pref[i]+{};]], { i(1, "a[i]") })),
 // Date  : {}
 // Contest: {}
 ]], { i(1, "you"), f(date), i(2, "name") })),
-})
-
--- Keep original simple cp snippet
-ls.add_snippets("cpp", {
-  -- samonide CP template
-  s("cp", fmt([[#include <bits/stdc++.h>
-using namespace std;
-
-// Competitive Programming Template
-// Author: samonide
-// Date: {}
-
-typedef long long ll;
-typedef unsigned long long ull;
-typedef pair<int, int> pii;
-typedef pair<ll, ll> pll;
-typedef vector<int> vi;
-typedef vector<ll> vll;
-typedef vector<pii> vpii;
-
-#define all(x) (x).begin(), (x).end()
-#define rall(x) (x).rbegin(), (x).rend()
-#define sz(x) (int)(x).size()
-#define pb push_back
-#define mp make_pair
-#define fi first
-#define se second
-#define endl '\n'
-
-#define FOR(i, a, b) for (int i = (a); i < (b); i++)
-#define FORE(i, a, b) for (int i = (a); i <= (b); i++)
-#define RFOR(i, a, b) for (int i = (a); i > (b); i--)
-#define RFORE(i, a, b) for (int i = (a); i >= (b); i--)
-
-const int MOD = 1e9 + 7;
-const int INF = 1e9;
-const ll LINF = 1e18;
-
-void fast_io() {{
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-}}
-
-void solve() {{
-    {}
-}}
-
-int main() {{
-    fast_io();
-
-    int t = 1;
-    cin >> t; // Comment for multiple test cases
-
-    while (t--) {{
-        solve();
-    }}
-
-    return 0;
-}}
-]], { f(date), i(0) })),
 })
 
 -- =====================================================================
